@@ -229,20 +229,22 @@ const ML_PLAYER_NN_BY_INDEX = {
 };
 // the networks to choose from, each fetched from its .js file (next to this
 //   page) the first time it's chosen -- mancala-arena.html lists the same ones
+//   -- these are nn-convert.py's f16 copies, a quarter of the size, which
+//   played as well as the full ones in arena (December 2026)
 const NETWORK_FILES = {
-	'Level 0': '../../s/mancala/mancala-rust-ml-bin-1792270282-lvl0.js',
-	'Level 1': '../../s/mancala/mancala-rust-ml-bin-1792271040-lvl1.js',
-	'Level 2': '../../s/mancala/mancala-rust-ml-bin-1792285608-lvl2.js',
-	'Level 3': '../../s/mancala/mancala-rust-ml-bin-1792305228-lvl3.js',
-	'Level 4': '../../s/mancala/mancala-rust-ml-bin-1792403132-lvl4.js',
-	'Level 5': '../../s/mancala/mancala-rust-ml-bin-1792573657-lvl5.js',
-	'Level 6': '../../s/mancala/mancala-rust-ml-bin-1793038122-lvl6.js',
-	'Level 7': '../../s/mancala/mancala-rust-ml-bin-1793305009-lvl7.js',
-	'Level 8': '../../s/mancala/mancala-rust-ml-bin-1793696806-lvl8.js',
-	'Level 9': '../../s/mancala/mancala-rust-ml-bin-1793765047-lvl9.js',
-	'Level 10': '../../s/mancala/mancala-rust-ml-bin-1793802617-lvl10.js',
-	'Level 11': '../../s/mancala/mancala-rust-ml-bin-1793846650-lvl11.js',
-	'Level 12': '../../s/mancala/mancala-rust-ml-bin-1795266857-lvl12.js',
+	'Level 0': '../../s/mancala/mancala-rust-ml-bin-1792270282-lvl0-f16.js',
+	'Level 1': '../../s/mancala/mancala-rust-ml-bin-1792271040-lvl1-f16.js',
+	'Level 2': '../../s/mancala/mancala-rust-ml-bin-1792285608-lvl2-f16.js',
+	'Level 3': '../../s/mancala/mancala-rust-ml-bin-1792305228-lvl3-f16.js',
+	'Level 4': '../../s/mancala/mancala-rust-ml-bin-1792403132-lvl4-f16.js',
+	'Level 5': '../../s/mancala/mancala-rust-ml-bin-1792573657-lvl5-f16.js',
+	'Level 6': '../../s/mancala/mancala-rust-ml-bin-1793038122-lvl6-f16.js',
+	'Level 7': '../../s/mancala/mancala-rust-ml-bin-1793305009-lvl7-f16.js',
+	'Level 8': '../../s/mancala/mancala-rust-ml-bin-1793696806-lvl8-f16.js',
+	'Level 9': '../../s/mancala/mancala-rust-ml-bin-1793765047-lvl9-f16.js',
+	'Level 10': '../../s/mancala/mancala-rust-ml-bin-1793802617-lvl10-f16.js',
+	'Level 11': '../../s/mancala/mancala-rust-ml-bin-1793846650-lvl11-f16.js',
+	'Level 12': '../../s/mancala/mancala-rust-ml-bin-1795266857-lvl12-f16.js',
 };
 // how many times as long each network's training would have taken without
 //   ml's faster forward passes (November 1, 2026), so its training time can be
@@ -258,11 +260,11 @@ const NETWORK_FILES = {
 //   training-improvements.md), and lvl11's (4.19x) and lvl12's (4.16x) from
 //   the same fit
 const TRAINING_HOURS_FACTOR = {
-	'mancala-rust-ml-bin-1793696806-lvl8.js': 2.64,
-	'mancala-rust-ml-bin-1793765047-lvl9.js': 2.81,
-	'mancala-rust-ml-bin-1793802617-lvl10.js': 2.69,
-	'mancala-rust-ml-bin-1793846650-lvl11.js': 2.90,
-	'mancala-rust-ml-bin-1795266857-lvl12.js': 3.50,
+	'mancala-rust-ml-bin-1793696806-lvl8-f16.js': 2.64,
+	'mancala-rust-ml-bin-1793765047-lvl9-f16.js': 2.81,
+	'mancala-rust-ml-bin-1793802617-lvl10-f16.js': 2.69,
+	'mancala-rust-ml-bin-1793846650-lvl11-f16.js': 2.90,
+	'mancala-rust-ml-bin-1795266857-lvl12-f16.js': 3.50,
 };
 const NN_BY_NAME = {}; // the networks loaded so far (see loadNetwork())
 // how long a network's file may take to load, with retries, before the
@@ -519,19 +521,30 @@ class NeuronLayer {
 	}
 }
 
+// an IEEE half-precision float's bits as a number (DataView's getFloat16 is
+//   too new to count on)
+function float16(bits) {
+	const exponent = (bits >> 10) & 0x1f, fraction = bits & 0x3ff;
+	const magnitude = exponent == 0 ? fraction * 2 ** -24 :
+		exponent == 31 ? (fraction == 0 ? Infinity : NaN) : (1 + fraction / 1024) * 2 ** (exponent - 15);
+	return bits & 0x8000 ? -magnitude : magnitude;
+}
+
 // converts a network in the binary .js format that ml writes (see
-//   nn-convert.py) to the JSON form that NeuralNet reads: its "weights" are
-//   every bias and weight (layer by layer, each neuron's bias and then its
-//   weights) as little-endian 8-byte floats, encoded with Python's base85
-//   alphabet, where each 5 digits (most significant first) are 4 bytes of a
-//   big-endian number, and "layers" has each layer's [neurons, inputs] -- the
-//   other keys (like play_power) are kept, and a network already in the JSON
-//   form is returned as-is
+//   nn-convert.py), or its smaller f32 or f16 copies, to the JSON form that
+//   NeuralNet reads: its "weights" are every bias and weight (layer by layer,
+//   each neuron's bias and then its weights) as little-endian 8-, 4- or 2-byte
+//   floats, padded with zeros to a multiple of 4 bytes, encoded with Python's
+//   base85 alphabet, where each 5 digits (most significant first) are 4 bytes
+//   of a big-endian number, and "layers" has each layer's [neurons, inputs] --
+//   the other keys (like play_power) are kept, and a network already in the
+//   JSON form is returned as-is
 function decodeBinaryNN(nn) {
 	if (nn.format === undefined) {
 		return nn;
 	}
-	if (nn.format !== 'f64le-b85') {
+	const size = {'f64le-b85': 8, 'f32le-b85': 4, 'f16le-b85': 2}[nn.format];
+	if (size === undefined) {
 		throw new Error('unknown network format: ' + nn.format);
 	}
 	const b85Chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~';
@@ -545,8 +558,9 @@ function decodeBinaryNN(nn) {
 	}
 	let offset = 0;
 	const nextValue = () => {
-		offset += 8;
-		return bytes.getFloat64(offset - 8, true);
+		offset += size;
+		return size == 8 ? bytes.getFloat64(offset - 8, true) :
+			size == 4 ? bytes.getFloat32(offset - 4, true) : float16(bytes.getUint16(offset - 2, true));
 	};
 	const layers = nn.layers.map(([neurons, inputs]) => {
 		const layer = {neuronWeights: [], neuronBias: []};
@@ -560,7 +574,7 @@ function decodeBinaryNN(nn) {
 		}
 		return layer;
 	});
-	if (offset != bytes.byteLength) {
+	if (Math.ceil(offset / 4) * 4 != bytes.byteLength) {
 		throw new Error('the network has ' + bytes.byteLength + ' bytes of weights, but its layers need ' + offset);
 	}
 	const json = {};
