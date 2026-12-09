@@ -245,6 +245,7 @@ const NETWORK_FILES = {
 	'Level 10': '../../s/mancala/mancala-rust-ml-bin-1793802617-lvl10-f16.js',
 	'Level 11': '../../s/mancala/mancala-rust-ml-bin-1793846650-lvl11-f16.js',
 	'Level 12': '../../s/mancala/mancala-rust-ml-bin-1795266857-lvl12-f16.js',
+	'Level 13': '../../s/mancala/mancala-rust-ml-bin-1796735506-lvl13-f16.js',
 };
 // how many times as long each network's training would have taken without
 //   ml's faster forward passes (November 1, 2026), so its training time can be
@@ -257,14 +258,15 @@ const NETWORK_FILES = {
 //   fit of the new code's runs' seconds per game to a fixed overhead plus
 //   each game's network work, with the old code's network work 4.67x as
 //   slow, to match the earlier runs (see "Faster forward passes" in
-//   training-improvements.md), and lvl11's (4.19x) and lvl12's (4.16x) from
-//   the same fit
+//   training-improvements.md), and lvl11's (4.19x), lvl12's (4.16x) and
+//   lvl13's (4.27x) from the same fit
 const TRAINING_HOURS_FACTOR = {
 	'mancala-rust-ml-bin-1793696806-lvl8-f16.js': 2.64,
 	'mancala-rust-ml-bin-1793765047-lvl9-f16.js': 2.81,
 	'mancala-rust-ml-bin-1793802617-lvl10-f16.js': 2.69,
 	'mancala-rust-ml-bin-1793846650-lvl11-f16.js': 2.90,
 	'mancala-rust-ml-bin-1795266857-lvl12-f16.js': 3.50,
+	'mancala-rust-ml-bin-1796735506-lvl13-f16.js': 3.66,
 };
 const NN_BY_NAME = {}; // the networks loaded so far (see loadNetwork())
 // how long a network's file may take to load, with retries, before the
