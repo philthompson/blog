@@ -15,6 +15,8 @@
 
 You should *already* be backing up your photos (and all your other files) with Apple iCloud, Backblaze, Carbonite, or another service.  If you don't already do that this article isn't for you.  Go and get that done first.  If you’re like me and already have a primary backup, but you’ll be most comfortable with *another* separate copy of your photos, then read on.
 
+**Update:** *as of December 2026, this blog post is probably outdated in some areas.  I recommend [osxphotos](https://github.com/RhetTbull/osxphotos) as an alternative, which has a [nice tutorial](https://rhettbull.github.io/osxphotos/tutorial.html).  If you'd like to instead do a manual backup, the below steps should mostly still work, but keep in mind some metadata, such as keywords, won't exist in the exported files.*
+
 *Note: as of October 2021, the MacOS Photos app on MacOS Catalina still doesn't allow  exporting HEIF photos with all added metadata (keywords, etc) intact.  If your backup must include keywords, adjusted dates/times/locations, and other data that you've added to various photos using the Photos app, don’t use the "unmodified original" option to export those photos for backup.  You will be backing up JPEG files, not HEIF, but at least your metadata will be saved.  If like me, you care more about backing up the original-quality HEIF photos more than any tags, you can use the "unmodified original" option.  Hopefully the Photos app will soon (in MacOS Big Sur?) allow for backing photos up in original HEIF format <u>with</u> their metadata.*
 
 *October 2021 revision:  Added another smart album and export step to export edited live photos' with "Export Unmodified Original ...".*
