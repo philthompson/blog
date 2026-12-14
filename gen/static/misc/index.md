@@ -107,6 +107,14 @@ For a more complete list of my projects, see my portfolio listing on this site's
 
 <details class="width-resp-50">
 	<summary>
+		<img class="width-100" src="../s/img/2026/20261213-Mancala-screenshot.jpg"/>
+	</summary>
+	<h2><a href="../misc/mancala/">AI Mancala</a></h2>
+	<p>Play mancala against small AI models.</p>
+	<p>First published in 2026.</p>
+</details>
+<details class="width-resp-50">
+	<summary>
 		<img class="width-100" src="../s/img/2026/20261022-Monty-Hall-screenshot.jpg"/>
 	</summary>
 	<h2><a href="../misc/monty-hall/">Monty Hall</a></h2>

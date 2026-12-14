@@ -70,6 +70,9 @@ Portfolio
 
 A visual listing of this site's tools and apps is available <a target="_blank" href="${SITE_ROOT_REL}/misc/">here</a>.
 
+* <a target="_blank" href="${SITE_ROOT_REL}/2026/AI-Mancala-From-Scratch.html">AI Mancala</a>, 2024-2026
+  * training a series of small neural networks to play Mancala
+  * initially written by hand in 2024, finished with the help of Claude Opus 5.5 in 2026
 * <a target="_blank" href="${SITE_ROOT_REL}/2026/The-Monty-Hall-Paradox.html">The Monty Hall Paradox</a>, 2026
   * a JavaScript game that tracks win rate for the "stay put" and "switch doors" strategies
   * written with Claude Opus 5.5
