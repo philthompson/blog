@@ -96,9 +96,9 @@ These NFL Elo ratings are intended to be simple, objective, and as accurate as p
 
 Human-written power rankings have value, but their authors may have some bias, unconscious or otherwise, that affects their power rankings.  Elo-based ratings and rankings can reduce or eliminate biases for or against individual teams.
 
-I believe that If I do any subjective model tuning to make the ratings "look more correct" to my eye, then I would almost certainly make the model less accurate, or more biased in some way, or both.  I want to avoid this altogether.
+I believe that if I do any subjective model tuning to make the ratings "look more correct" to my eye, then I would almost certainly make the model less accurate, or more biased in some way, or both.  I want to avoid this altogether.  And if I want to see power rankings that meet my eye test, I can just write a list by hand.
 
-There are plenty of power rankings designed by their authors to look correct to their eye.  (Reddit user <a target="_blank" href="https://old.reddit.com/user/mikebiox/submitted/?sort=new">mikebiox</a> has been posting weekly <a target="_blank" href="https://old.reddit.com/r/nfl/comments/1oua20x/nfl_power_rankings_combined_week_10/">averaged power rankings for years</a> if you're interested in those.)  There's no point in replicating any of that here, so these Elo ratings are intended to be objective.
+There are plenty of power rankings designed by their authors to look correct to their eye.  (Reddit user <a target="_blank" href="https://old.reddit.com/user/mikebiox/submitted/?sort=new">mikebiox</a> had been posting weekly averaged power rankings for years, which can now be seen on <a target="_blank" href="https://uxscoreboard.com/nfl/power-rankings">UXscoreboard</a> if you're interested in those.)  There's no point in replicating any of that here, so these Elo ratings are intended to be objective.
 
 <h3><a name="Define-Accurate"></a><small><a class="top-arw" title="Top" href="#top">↑</a></small> How can the "accuracy" of these Elo ratings be judged?</h3>
 
@@ -165,13 +165,13 @@ I think this approach works fine for the most part.  Vegas does take injuries in
 
 <h3><a name="Why-Not-Use-More-Stats"></a><small><a class="top-arw" title="Top" href="#top">↑</a></small> Why don't these Elo ratings use QB stats?  Or offense or defense EPA stats?  Or other stats?</h3>
 
-Ultimately, I want to keep these Elo-based ratings simple and traditional, where only the game outcome matters, not anything that happens during a game.  I believe that incorporating more stats and variables makes the model more susceptible to bias, and makes the model harder to tune for accuracy.  The model's [accuracy](#How-Accurate) is, in my opinion, already very good as-is.
+Ultimately, I want to keep these Elo-based ratings simple and traditional, where only the game outcome matters.  I don't want a team's Elo rating to be artificially inflated or penalized based on what some stats say.  I believe that incorporating more stats and variables makes the model more susceptible to bias, and makes the model harder to tune for accuracy.  The model's [accuracy](#How-Accurate) is, in my opinion, already very good as-is.
 
 Additionally, it appears that stats, roster changes, etc., don't seem to matter as much as we'd think.  Again, I believe the accuracy of these ratings is proof of that.
 
 <h3><a name="Why-Use-Margin-of-Victory"></a><small><a class="top-arw" title="Top" href="#top">↑</a></small> Why use margin of victory?  The object of the game is to win, not to win by a wide margin.</h3>
 
-I am very confident that teams attempt to score on almost all drives on offense, and try to prevent scores while playing defense.  There are some situations where it's optimal to focus on burning clock or to forcing the opponent to use timeouts, but otherwise I believe teams try to score on every possession.  At the end of the day, the best way for a team to increase their chance of winning is to have a larger lead.
+The best way for a team to increase their chance of winning a game is to build a larger lead.  I am very confident that teams attempt to score on almost all drives on offense, even when leading by multiple scores.  There are some situations where it's optimal to focus on burning clock or to force the opponent to use timeouts, but otherwise I believe teams try to score on every possession.  Similarly, teams will try to prevent scores on defense on almost every drive.
 
 It also makes more sense, Elo-wise, to [treat a football game like a multi-game chess match rather than a single chess game](#NFL-Elo-Ratings), where margin of victory is used to determine team performance.  Additionally, using margin of victory instead of "expected chance to win" makes [calculating model accuracy](#Define-Accurate) more straightforward.
 
