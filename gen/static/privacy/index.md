@@ -3,13 +3,22 @@
 
 [//]: # (gen-keywords: blog, privacy, policy)
 
-[//]: # (gen-description: Privacy Policy — philthompson.me")
+[//]: # (gen-description: Privacy Policy — philthompson.me)
 
 [//]: # (gen-meta-end)
 
 ## Privacy Policy
 
-This Privacy Policy describes how your personal information is collected and used when you visit philthompson.me (the "Site").  By visiting any part of the "Site" you agree to this Privacy Policy and also this Site's [Terms and Conditions for Use](../terms) and [Disclaimer](../disclaimer).
+**The short version:**
+
+* No cookies, ads, or cross-site tracking.
+* We keep only standard server logs that record your IP address and browser info for uses such as debugging and blocking bots or other fraud/abuse.  The logs are deleted automatically within about two months.
+* We use [GoatCounter](https://www.goatcounter.com/privacy) for page-view counts, which only retains anonymous, aggregate data.
+* We don't sell or share your information, except where required by law.
+
+The full policy below has the details.
+
+This Privacy Policy describes how your personal information is collected and used when you visit philthompson.me (the "Site").  By visiting any part of the Site you agree to this Privacy Policy and also this Site's [Terms and Conditions for Use](../terms) and [Disclaimer](../disclaimer).
 
 Throughout the Site, including in this Privacy Policy, the use of "we", "us" and "our" are references to the author(s) of the Site.
 
@@ -21,18 +30,18 @@ When you visit the Site, we automatically collect certain information about your
 
 We collect Device Information using the following technologies:
     
-* "Log files," which track actions occurring on the Site and collect data including your IP address, browser type, Internet service provider, referring/exit pages, and date/time stamps.
+* "Log files," which track actions occurring on the Site and collect data including your IP address, browser type, requested page or file, referrer, and date/time stamps.
 
-At the time of writing in 2023, the only third party site involved when you interact with the Site is GoatCounter, which is designed to receive none of your Device Information.  However, in the future, Third party sites may collect your Device Information using the following technologies:
+At the time of last update in 2026, the only third party site involved when you interact with the Site is GoatCounter, which is designed to retain none of your Device Information.  However, in the future, third party sites may collect your Device Information using the following technologies:
 
 * "Web beacons," "tags," and "pixels," which are electronic files used to record information about how you browse the Site, and
 * "Cookies," which are small text files that may be read from or placed into your browser.
 
-When we talk about "Personal Information" in this Privacy Policy, we are talking Device Information.
+When we talk about "Personal Information" in this Privacy Policy, we are talking about Device Information.
 
 ### How Do We Use Your Personal Information?
 
-We use the Device Information that we collect to help us screen for potential risk and fraud (in particular, your IP address), and more generally to improve and optimize our Site (for example, by generating anonymized analytics about how our users browse and interact with the Site, and to assess the success of our marketing and advertising campaigns).
+We use the Device Information that we collect to help us screen for potential risk and fraud (in particular, your IP address), and more generally to improve and optimize our Site (for example, by generating anonymized analytics about how our users browse and interact with the Site).
 
 ### Sharing Your Personal Information
 
@@ -54,11 +63,11 @@ If the Site is ever, in the future, modified to incorporate third party services
 
 If you are a European resident, you have the right to access personal information we hold about you and to ask that your personal information be corrected, updated, or deleted. If you would like to exercise this right, please contact us through the contact information below.
 
-Additionally, if you are a European resident we note that we are processing your information as described above in order to perform our own Site traffic analytics only.  Additionally, please note that since the web servers that power the Site are physically located in the United States, by visiting the Site your information will be transferred outside of Europe, including into the United States.
+Additionally, if you are a European resident we note that we are processing your information as described above in order to perform our own Site traffic analysis only.  And please note that since the web servers that power the Site are physically located in the United States, by visiting the Site your information will be transferred outside of Europe, including into the United States.
 
 ### Data Retention
 
-Device Information, including IP address, web browser "user agent" strings, and other information, is temporarily stored in log files for up to two months (to be more precise, usually fewer than 63 full days, depending on the day you visit the Site and the time and day the scheduled deletion occurs).  After that time, the log files containing the original Device Information as collected are automatically deleted.  Anonymized counts of visitors on a per-page basis (processed to remove personally identifiable information) are stored indefinitely by GoatCounter for the purpose of analyzing our historical Site traffic.
+Device Information, including IP address, web browser "user agent" strings, and other information, is temporarily stored in log files for up to two months (to be more precise, usually fewer than 63 full days, depending on the day you visit the Site and the time and day the scheduled deletion occurs).  After that time, the log files containing the original Device Information as collected are automatically deleted.  GoatCounter stores only anonymous, aggregate statistics, such as page views, referrers, browser type, and country, indefinitely for the purpose of analyzing our historical Site traffic.  Again, these retained statistics do not include IP addresses or other personally identifiable information.
 
 ### Changes
 
